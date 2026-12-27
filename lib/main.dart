@@ -14,8 +14,9 @@ final FlutterLocalNotificationsPlugin notificationsPlugin =
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  const String projectId = 'pymtscppjmroteddosub';
   await Supabase.initialize(
-    url: 'https://supabase.co',
+    url: 'https://$projectId.supabase.co',
     anonKey:
         'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB5bXRzY3Bwam1yb3RlZGRvc3ViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzNTc3MDksImV4cCI6MjExMzkzMzcwOX0.ZShROLEdUAfy2UAIzWm-MWVaK07FEHBBWT82uc9i-_c',
   );
