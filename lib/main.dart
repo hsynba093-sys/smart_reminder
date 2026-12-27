@@ -16,7 +16,8 @@ void main() async {
 
   await Supabase.initialize(
     url: 'https://supabase.co',
-    anonKey: 'sb_publishable_fPF4R5UfhItDi5cu7Mv3ow_G7T_VEyN',
+    anonKey:
+        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB5bXRzY3Bwam1yb3RlZGRvc3ViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzNTc3MDksImV4cCI6MjExMzkzMzcwOX0.ZShROLEdUAfy2UAIzWm-MWVaK07FEHBBWT82uc9i-_c',
   );
 
   tz.initializeTimeZones();
@@ -70,7 +71,7 @@ class AuthScreen extends StatefulWidget {
 class _AuthScreenState extends State<AuthScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-  bool _isLogin = true;
+  bool _isLogin = false;
   bool _isLoading = false;
 
   Future<void> _submit() async {
