@@ -1,5 +1,5 @@
 name: smart_reminder
-description: تطبيق التنبيهات والملاحظات الذكية
+description: تطبيق التنبيهات والملاحظات الذكية السحابي
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -15,6 +15,7 @@ dependencies:
   timezone: any
   shared_preferences: any
   intl: any
+  supabase_flutter: any
 
 flutter:
   uses-material-design: true
