@@ -5,11 +5,7 @@ workflows:
     instance_type: mac_mini_m2
     environment:
       flutter: stable
-      java: 17
     scripts:
-      - name: Set JDK 17 for Flutter
-        script: |
-          flutter config --jdk-dir=$JAVA_HOME
       - name: Get Flutter packages
         script: |
           flutter pub get
