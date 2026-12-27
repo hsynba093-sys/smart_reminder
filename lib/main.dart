@@ -13,7 +13,6 @@ final FlutterLocalNotificationsPlugin notificationsPlugin =
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // تهيئة المناطق الزمنية وضبط التوقيت تلقائياً حسب ساعة هاتف المستخدم
   tz.initializeTimeZones();
   final int offsetHours = DateTime.now().timeZoneOffset.inHours;
   final String locationName = offsetHours == 3 ? 'Asia/Baghdad' : 'UTC';
@@ -24,7 +23,7 @@ void main() async {
   const InitializationSettings initSettings =
       InitializationSettings(android: androidSettings);
 
-  await notificationsPlugin.initialize(initSettings);
+  await notificationsPlugin.initialize(settings: initSettings);
 
   runApp(const SmartReminderApp());
 }
@@ -117,7 +116,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _scheduleNotification(ReminderItem item) async {
-    // حساب الفرق الزمني بدقة بناءً على ساعة الهاتف الحالية
     final Duration delay = item.dateTime.difference(DateTime.now());
     final tz.TZDateTime scheduledDate =
         tz.TZDateTime.now(tz.local).add(delay);
