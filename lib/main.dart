@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
@@ -14,12 +13,14 @@ final FlutterLocalNotificationsPlugin notificationsPlugin =
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // تهيئة المناطق الزمنية وضبط التوقيت تلقائياً حسب ساعة هاتف المستخدم
   tz.initializeTimeZones();
-  final String timeZoneName = await FlutterTimezone.getLocalTimezone();
-  tz.setLocalLocation(tz.getLocation(timeZoneName));
+  final int offsetHours = DateTime.now().timeZoneOffset.inHours;
+  final String locationName = offsetHours == 3 ? 'Asia/Baghdad' : 'UTC';
+  tz.setLocalLocation(tz.getLocation(locationName));
 
   const AndroidInitializationSettings androidSettings =
-      AndroidInitializationSettings('@android:drawable/ic_dialog_info');
+      AndroidInitializationSettings('@mipmap/ic_launcher');
   const InitializationSettings initSettings =
       InitializationSettings(android: androidSettings);
 
@@ -116,7 +117,10 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _scheduleNotification(ReminderItem item) async {
-    final scheduledDate = tz.TZDateTime.from(item.dateTime, tz.local);
+    // حساب الفرق الزمني بدقة بناءً على ساعة الهاتف الحالية
+    final Duration delay = item.dateTime.difference(DateTime.now());
+    final tz.TZDateTime scheduledDate =
+        tz.TZDateTime.now(tz.local).add(delay);
 
     const AndroidNotificationDetails androidDetails =
         AndroidNotificationDetails(
@@ -133,14 +137,12 @@ class _HomeScreenState extends State<HomeScreen> {
         NotificationDetails(android: androidDetails);
 
     await notificationsPlugin.zonedSchedule(
-      item.id,
-      'تذكير: ${item.title}',
-      'حان الآن موعد: ${item.title}',
-      scheduledDate,
-      details,
+      id: item.id,
+      title: 'تذكير: ${item.title}',
+      body: 'حان الآن موعد: ${item.title}',
+      scheduledDate: scheduledDate,
+      notificationDetails: details,
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      uiLocalNotificationDateInterpretation:
-          UILocalNotificationDateInterpretation.absoluteTime,
     );
   }
 
@@ -159,7 +161,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _deleteReminder(int index) async {
     final item = _reminders[index];
-    await notificationsPlugin.cancel(item.id);
+    await notificationsPlugin.cancel(id: item.id);
     setState(() {
       _reminders.removeAt(index);
     });
