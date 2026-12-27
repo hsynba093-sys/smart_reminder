@@ -122,13 +122,15 @@ class _HomeScreenState extends State<HomeScreen> {
 
     const AndroidNotificationDetails androidDetails =
         AndroidNotificationDetails(
-      'smart_reminders_channel',
+      'smart_reminders_channel_v2',
       'التنبيهات الذكية',
       channelDescription: 'قناة إشعارات الملاحظات والتذكيرات',
       importance: Importance.max,
       priority: Priority.high,
       playSound: true,
       enableVibration: true,
+      visibility: NotificationVisibility.public,
+      fullScreenIntent: true,
     );
 
     const NotificationDetails details =
